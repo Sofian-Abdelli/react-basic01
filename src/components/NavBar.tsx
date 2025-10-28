@@ -11,13 +11,18 @@ interface NavBarProps {
 function NavBar(props : NavBarProps) {
     const pokemonList = props.pokemonList
     const setPokemonName = props.setPokemonName
+    
   return (
     <nav>
       {pokemonList.map((pokemon) => (
         <button
           key={pokemon.name}
           type="button"
-          onClick={() => setPokemonName(pokemon.name)}
+          onClick={() => {setPokemonName(pokemon.name);
+            if (pokemon.name === "pikachu"){
+              alert("pika pikachu !!!");
+            }
+          }}
         >
           {pokemon.name}
         </button>
